@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}เริ่มเกม{% endblock %}
+{% block body %}
+<div class="login">
+  <img src="{{ url_for('static', filename='detective.svg') }}" alt="นักสืบ">
+  <div>
+    <h1>มีข้อความลับส่งถึงคุณ</h1>
+    <form class="card" method="post" action="{{ url_for('stage1.start') }}">
+      <label for="name">นักสืบ คุณชื่ออะไร?</label>
+      <input id="name" name="name" maxlength="40" required autofocus autocomplete="off">
+      <button>เปิดข้อความ</button>
+      {% if dev %}
+      <p class="notice">โหมดทดสอบ: ใส่ชื่อแล้วข้ามไปด่านที่ต้องการได้</p>
+      <button class="skip" formaction="{{ url_for('stage2.dev_start') }}">ข้ามไปด่าน 2</button>
+      <button class="skip" formaction="{{ url_for('stage3.dev_login') }}">ข้ามไปด่าน 3</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endblock %}

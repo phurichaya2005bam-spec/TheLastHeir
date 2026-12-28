@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Leelawadee UI, Noto Sans Thai, Tahoma, sans-serif">
+<rect width="800" height="600" fill="#a9d8e6"/><circle cx="90" cy="150" r="95" fill="#5d9b62"/><circle cx="190" cy="110" r="80" fill="#6bab6d"/><rect x="118" y="190" width="30" height="280" fill="#7a5638"/>
+<path d="M0 440 Q400 390 800 440 V600 H0Z" fill="#7fb56b"/><path d="M250 600 Q420 480 520 600Z" fill="#d9c79d"/>
+<g stroke="#1b1a2e" stroke-width="5"><rect x="350" y="400" width="26" height="140" fill="#6d4a2e"/><rect x="674" y="400" width="26" height="140" fill="#6d4a2e"/><rect x="295" y="120" width="460" height="310" rx="10" fill="#8f6440"/><rect x="311" y="136" width="428" height="278" rx="6" fill="#f2e3bf"/></g>
+<g font-size="25" font-weight="600" fill="#33241a"><text x="330" y="172">บ้านนี้ สร้างไว้ให้คนรุ่นหลัง</text><text x="330" y="218">ผู้ใดผ่านมา โปรดหยุดอ่าน</text><text x="330" y="264">ต้นไม้ ทุกต้นมีเจ้าของ</text><text x="330" y="310">หน้าต่าง ทุกบานมีคนมอง</text><text x="330" y="356">ผู้อยู่อาศัย เปลี่ยนไปแล้วหลายคน</text><text x="330" y="402">ความจริง ยังอยู่ที่เดิม</text></g>
+<svg x="80" y="195" width="160" height="403" viewBox="-135 -655 270 680"><g transform="translate(0,0) scale(1)">
+    <ellipse rx="125" ry="20" fill="#000" opacity=".35"/>
+    <g transform="translate(0,0) scale(-1,1)"><path d="M50,-200 L46,-24 L10,-24 L4,-200Z" fill="#2a2d45" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M62,-4 Q64,-34 34,-34 L8,-34 L8,-4Z" fill="#6b3f2a" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(0,0) scale(1,1)"><path d="M50,-200 L46,-24 L10,-24 L4,-200Z" fill="#2a2d45" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M62,-4 Q64,-34 34,-34 L8,-34 L8,-4Z" fill="#6b3f2a" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g transform="translate(0,0)">
+    <path d="M-100,-520 Q-106,-640 0,-642 Q106,-640 100,-520 L102,-458 Q84,-436 66,-448 L-66,-448 Q-84,-436 -102,-458Z" fill="#3a2433" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <path d="M-66,-412 Q0,-440 66,-412 L98,-150 Q0,-128 -98,-150Z" fill="#2f8f86" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-34,-424 L0,-330 L34,-424Z" fill="#f4efe2" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+         <path d="M-52,-420 L-34,-428 L0,-330 L-30,-352Z M52,-420 L34,-428 L0,-330 L30,-352Z" fill="#226c66" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+         <path d="M0,-330 L0,-138" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="18" cy="-235" r="6" fill="#1b1a2e"/><circle cx="18" cy="-195" r="6" fill="#1b1a2e"/>
+    <path d="M-80,-298 Q0,-282 80,-298 L83,-272 Q0,-256 -83,-272Z" fill="#226c66" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-52,-442 Q0,-420 52,-442 L56,-406 Q0,-384 -56,-406Z" fill="#e8b23a" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+       <path d="M-34,-402 L-54,-318 L-22,-312 L-8,-396Z" fill="#e8b23a" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="-88" cy="-505" r="16" fill="#f3c9a5" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="88" cy="-505" r="16" fill="#f3c9a5" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cy="-522" rx="86" ry="88" fill="#f3c9a5" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <ellipse cx="-32" cy="-508" rx="9" ry="13" fill="#1b1a2e"/><ellipse cx="32" cy="-508" rx="9" ry="13" fill="#1b1a2e"/>
+    <circle cx="-29" cy="-513" r="3.5" fill="#fff"/><circle cx="35" cy="-513" r="3.5" fill="#fff"/>
+    <path d="M-46,-538 L-20,-536 M46,-538 L20,-536" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <ellipse cx="-52" cy="-482" rx="13" ry="7" fill="#ee9c86" opacity=".6"/><ellipse cx="52" cy="-482" rx="13" ry="7" fill="#ee9c86" opacity=".6"/>
+    <path d="M-11,-470 Q0,-461 11,-470" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path d="M-92,-512 Q-98,-634 0,-636 Q98,-634 92,-512 Q80,-548 56,-572 Q26,-538 -18,-570 Q-50,-536 -92,-512Z" fill="#3a2433" stroke="#1b1a2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="translate(-60,-388) rotate(14)"><line y2="85" stroke="#1b1a2e" stroke-width="50" stroke-linecap="round"/>
+     <line y2="85" stroke="#2f8f86" stroke-width="40" stroke-linecap="round"/>
+    <g transform="translate(0,85) rotate(0)">
+      
+      <circle cy="98" r="21" fill="#f3c9a5" stroke="#1b1a2e" stroke-width="5"/><line y2="72" stroke="#1b1a2e" stroke-width="50" stroke-linecap="round"/>
+     <line y2="72" stroke="#2f8f86" stroke-width="40" stroke-linecap="round"/></g></g><g transform="translate(60,-388) rotate(-14)"><line y2="85" stroke="#1b1a2e" stroke-width="50" stroke-linecap="round"/>
+     <line y2="85" stroke="#2f8f86" stroke-width="40" stroke-linecap="round"/>
+    <g transform="translate(0,85) rotate(0)">
+      
+      <circle cy="98" r="21" fill="#f3c9a5" stroke="#1b1a2e" stroke-width="5"/><line y2="72" stroke="#1b1a2e" stroke-width="50" stroke-linecap="round"/>
+     <line y2="72" stroke="#2f8f86" stroke-width="40" stroke-linecap="round"/></g></g>
+  </g></g></svg>
+<rect width="800" height="50" fill="#c93a3a"/><text x="400" y="34" font-size="25" font-weight="700" fill="#fff" text-anchor="middle">ภาพจำลอง (MOCK-UP) รอเปลี่ยนเป็นรูปที่ทีมถ่ายเอง</text>
+</svg>

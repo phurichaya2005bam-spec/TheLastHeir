@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>กฎของคฤหาสน์</h1>
+<div class="card">
+  <p><strong>No Read Up:</strong> คนชั้นล่างอ่านเอกสารของชั้นบนไม่ได้</p>
+  <p><strong>No Write Down:</strong> ห้ามนำเอกสารของชั้นบนลงมาไว้ชั้นล่าง</p>
+</div>
+
+<h2>ตารางสิทธิ์</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>ตำแหน่ง (role)</th><th>อ่านเอกสารได้ถึง</th><th>สั่งลิฟต์ส่งของ</th></tr></thead>
+  <tbody>
+  {% for name, role in roles.items() %}
+    <tr><td><code>{{ name }}</code> {{ role.title }}</td><td>{{ floors[role.floor] }}</td><td>{{ "ได้" if role.can_use_lift else "ไม่ได้" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>คำสั่ง API</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>คำสั่ง</th><th>ใช้ทำอะไร</th><th>ตัวอย่าง body</th></tr></thead>
+  <tbody>
+    <tr><td><code>GET /api/me</code></td><td>ดูข้อมูลของตัวเอง</td><td>-</td></tr>
+    <tr><td><code>PATCH /api/me</code></td><td>แก้ชื่อเล่น</td><td><code>{"nickname": "ชื่อใหม่"}</code></td></tr>
+    <tr><td><code>GET /api/files</code></td><td>ดูรายการเอกสาร</td><td>-</td></tr>
+    <tr><td><code>GET /api/files/1</code></td><td>เปิดเอกสารตามเลข</td><td>-</td></tr>
+    <tr><td><code>POST /api/lift</code></td><td>ให้ลิฟต์ส่งสำเนาเอกสารไปชั้นที่เลือก</td><td><code>{"file_id": 1, "target_floor": 1}</code></td></tr>
+    <tr><td><code>POST /api/flag</code></td><td>ส่ง Flag (มีช่องกรอกในห้องเอกสาร)</td><td><code>{"flag": "CTF{...}"}</code></td></tr>
+  </tbody>
+</table>
+</div>
+{% endblock %}

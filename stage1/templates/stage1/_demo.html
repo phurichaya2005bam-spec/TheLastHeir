@@ -1,0 +1,44 @@
+{# มีเฉลย: แสดงเฉพาะตอนรันด้วย --dev ห้ามย้ายสคริปต์นี้ไปไว้ใน static #}
+<aside id="demo" aria-label="โหมดเดโม">
+  <div id="demo-text" aria-live="polite"><strong id="demo-title">🎬 โหมดเดโม</strong><p id="demo-say">กด "เริ่ม" เพื่อเล่นตามเฉลยทีละขั้น พร้อมคำอธิบายสำหรับนำเสนอ</p></div>
+  <div class="demo-buttons">
+    <form method="post" action="{{ url_for('stage1.start') }}"><input type="hidden" name="name" value="{{ player.name }}"><button>เริ่มใหม่</button></form>
+    <button type="button" class="primary" id="demo-next">เริ่ม</button>
+  </div>
+</aside>
+<script>
+(() => {
+  const { unlock, sendFlag, show } = window.stage1;
+  const { p, g, A, B } = {{ message | tojson }};
+  const el = (id) => document.getElementById(id);
+  const power = (base, exp) => { let r = 1n, b = BigInt(base), n = BigInt(p); for (let e = BigInt(exp); e; e >>= 1n) { if (e & 1n) r = r * b % n; b = b * b % n; } return r; };
+  const crack = () => { let value = 1; for (let a = 1; a < p; a++) { value = value * g % p; if (value === A) return a; } };
+  const steps = [
+    ["ดูข้อความที่ได้รับ", "ข้อความถูกล็อกด้วย AES อ่านไม่ออก ต้องหากุญแจให้ครบ 2 ครึ่ง", () => show(el("letter"))],
+    ["⚠️ จุดอ่อน: ค่า p เล็กเกินไป", "", () => {
+      const start = performance.now(), a = crack(), ms = Math.round(performance.now() - start);
+      el("secret").value = power(B, a);
+      show(el("half1"));
+      return `คอมพิวเตอร์ไล่หา a ได้ ${a} ใน ${ms} มิลลิวินาที แล้วคำนวณ B ยกกำลัง a mod p ได้เลขลับร่วม ${el("secret").value} ถ้า p ใหญ่พอจะไล่หาแบบนี้ไม่ได้`;
+    }],
+    ["ลองไขด้วยกุญแจครึ่งเดียว", "ยังไขไม่ออก แปลว่าคอมพิวเตอร์อย่างเดียวไม่พอ ต้องไปดูสถานที่จริง", unlock],
+    ["📍 ไปดูป้ายที่สถานที่จริง", "อ่านป้าย แล้วเก็บคำแรกของบรรทัดที่กำหนด วันจริงให้แสดงรูปที่ทีมถ่ายเองตรงนี้", () => { el("photo").open = true; show(el("photo")); }],
+    ["ใส่คำจากป้าย", "ได้กุญแจครึ่งหลังแล้ว ระบบจะนำสองครึ่งมาต่อกัน แล้วใช้ PBKDF2 แปลงเป็นกุญแจ AES", () => { el("words").value = {{ clue.words | join("") | tojson }}; el("photo").open = false; show(el("half2")); }],
+    ["🔓 ไขข้อความสำเร็จ", "ได้ username, password และ OTP secret ไว้ใช้เปิดประตูด่าน 2", unlock],
+    ["🚩 ส่ง Flag", "เซิร์ฟเวอร์ตรวจแล้วถูกต้อง ถือว่าผ่านด่าน 1", () => sendFlag(el("letter-text").textContent.trim().split("\n").pop())],
+  ];
+  const next = el("demo-next");
+  let index = 0;
+  next.addEventListener("click", async () => {
+    const [title, say, act] = steps[index];
+    next.disabled = true;
+    el("demo-title").textContent = `ขั้นที่ ${index + 1}/${steps.length}: ${title}`;
+    el("demo-say").textContent = say;
+    const result = await act();
+    if (typeof result === "string") el("demo-say").textContent = result;
+    index += 1;
+    next.textContent = index < steps.length ? "ถัดไป →" : "จบเดโม";
+    next.disabled = index === steps.length;
+  });
+})();
+</script>

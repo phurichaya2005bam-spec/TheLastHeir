@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}ด่าน 1{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('stage1.static', filename='stage1.css') }}">{% endblock %}
+{% block body %}
+<h1>ด่าน 1: ข้อความจากคนไร้ชื่อ</h1>
+<p class="goal">🎯 เป้าหมาย: หากุญแจให้ครบ <strong>2 ครึ่ง</strong> แล้วไขข้อความลับ</p>
+
+<form id="unlock" class="locks">
+  <section class="panel" id="half1">
+    <h2>🔢 กุญแจครึ่งแรก</h2>
+    <p>คนส่งกับคนรับสร้าง <strong>เลขลับร่วมกัน</strong> ด้วย Diffie-Hellman นี่คือตัวเลขที่ดักได้</p>
+    <dl class="numbers">
+      {% for k in ("p", "g", "A", "B") %}<div><dt>{{ k }}</dt><dd>{{ message[k] }}</dd></div>{% endfor %}
+    </dl>
+    <label for="secret">เลขลับร่วม (shared secret)</label>
+    <input id="secret" inputmode="numeric" maxlength="20" autocomplete="off">
+    <details><summary>💡 คำใบ้</summary>
+      <ol>
+        <li>A = g<sup>a</sup> mod p และ B = g<sup>b</sup> mod p โดย a กับ b เป็นความลับ</li>
+        <li>ค่า p ควรใหญ่กว่านี้มาก ๆ ... ลองให้คอมพิวเตอร์ไล่หา a ดูสิ</li>
+        <li>ได้ a แล้ว เลขลับร่วม = B<sup>a</sup> mod p</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="panel" id="half2">
+    <h2>📍 กุญแจครึ่งหลัง</h2>
+    <blockquote>"{{ clue.riddle }}"</blockquote>
+    <label for="words">คำที่เก็บได้จากสถานที่จริง</label>
+    <input id="words" maxlength="300" autocomplete="off" spellcheck="false" aria-describedby="words-help">
+    <small id="words-help">{{ clue.input_help }}</small>
+    {% if photo %}
+    <details id="photo"><summary>📷 {% if clue.mock %}ดูสถานที่จำลอง{% else %}โหมดทดสอบ: ดูรูปแทนการเดินไป{% endif %}</summary>
+      <img src="{{ url_for('stage1.field_photo') }}" alt="รูปจุดเบาะแส {{ clue.place }}">
+      {% if clue.mock %}<small>รูปและสถานที่สมมติ</small>{% endif %}
+    </details>
+    {% endif %}
+  </section>
+
+  <button class="primary" id="open">🔓 รวมกุญแจ 2 ครึ่ง แล้วไขข้อความ</button>
+</form>
+
+<article id="letter" class="paper locked-letter" aria-live="polite">
+  <h2 id="letter-title">🔒 ข้อความยังล็อกอยู่</h2>
+  <div id="letter-text">{{ message.ciphertext }}</div>
+</article>
+
+<form id="flag-form" class="panel"{% if player.passed %} hidden{% endif %}>
+  <h2><label for="flag">🚩 ส่ง Flag</label></h2>
+  <p>Flag อยู่ท้ายข้อความลับ และอย่าลืมจด username, password, OTP secret ไว้ใช้ด่าน 2</p>
+  <div class="row">
+    <input id="flag" placeholder="CTF{...}" required maxlength="200" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <button class="primary">ส่ง</button>
+  </div>
+  <p id="flag-error" role="alert" hidden></p>
+</form>
+<div id="win" class="panel" role="status" tabindex="-1"{% if not player.passed %} hidden{% endif %}>
+  <h2>🎉 ผ่านด่าน 1 แล้ว</h2>
+  <p>ต่อไปคือ ด่าน 2: ประตูที่จำได้แค่หน้ากาก</p>
+  <form action="{{ url_for('stage2.index') }}"><button class="primary">ไปด่าน 2 →</button></form>
+</div>
+
+<details class="panel tech"><summary>🔧 ข้อมูลสำหรับถอดรหัสด้วยเครื่องมือของตัวเอง</summary>
+  <p>กุญแจ = {{ message.kdf }}(เลขลับร่วม ต่อด้วย คำจากสถานที่, salt, {{ message.iterations }} รอบ, {{ message.key_bytes }} ไบต์) ข้อความเป็น UTF-8 เข้ารหัสด้วย {{ message.cipher }}</p>
+  <pre>salt: {{ message.salt }}
+iv: {{ message.iv }}
+tag: {{ message.tag }}
+ciphertext: {{ message.ciphertext }}</pre>
+  <a href="{{ url_for('stage1.message_file') }}" target="_blank" rel="noopener">เปิดเป็น JSON</a>
+</details>
+<script src="{{ url_for('stage1.static', filename='stage1.js') }}"></script>
+{% if dev %}{% include "stage1/_demo.html" %}{% endif %}
+{% endblock %}

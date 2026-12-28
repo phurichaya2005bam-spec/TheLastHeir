@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="login">
+  <img src="{{ url_for('static', filename='detective.svg') }}" alt="นักสืบ">
+  <div>
+    <h1>ด่าน 3: พินัยกรรมบนหอคอย</h1>
+    {% if dev %}
+    <form class="card" method="post" action="{{ url_for('stage3.dev_login') }}">
+      <label for="name">นักสืบ คุณชื่ออะไร?</label>
+      <input id="name" name="name" maxlength="40" required autofocus autocomplete="off">
+      <button>เข้าคฤหาสน์</button>
+    </form>
+    <p class="notice">โหมดทดสอบ: จำลองว่าผ่านด่าน 1 และ 2 มาแล้ว</p>
+    {% else %}
+    <p>ประตูยังปิดอยู่ คุณต้องพิสูจน์ตัวตนในด่าน 2 ให้ผ่านก่อน</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

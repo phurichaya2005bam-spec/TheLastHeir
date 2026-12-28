@@ -1,0 +1,27 @@
+.locks { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.locks .panel { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.locks .panel p { margin: 0; }
+.locks .panel.done { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold); }
+.locks label { font-weight: 600; }
+.locks input { width: 100%; font-size: 1.1rem; }
+.numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.numbers div { background: #ece8f7; border-radius: 10px; padding: 4px 12px; display: flex; gap: 10px; align-items: baseline; }
+.numbers dt { font-weight: 700; color: #6a4c93; }
+.numbers dd { margin: 0; font: 700 1.1rem Consolas, monospace; }
+.locks blockquote { margin: 0; background: var(--paper); border-left: 5px solid var(--gold); padding: 8px 14px; }
+summary { cursor: pointer; font-weight: 600; }
+details ol { margin: 6px 0 0; padding-left: 24px; }
+#photo img { display: block; width: 100%; margin: 8px 0; border: 3px solid var(--ink); border-radius: 10px; }
+#open { font-size: 1.15rem; padding: 12px; }
+main > .paper, main > .panel, main > #flag-form { margin-top: 14px; }
+.locked-letter { background: #b9b3c9; }
+#letter-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.locked-letter #letter-text { font: .85rem/1.5 Consolas, monospace; opacity: .7; max-height: 6em; overflow: hidden; }
+.paper.denied .hint, #win small { font-size: .9rem; }
+#win form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.tech a { color: #4a3a8a; }
+.locks section { scroll-margin: 12px 0 240px; }
+@media (min-width: 900px) {
+  .locks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #open { grid-column: 1 / -1; }
+}

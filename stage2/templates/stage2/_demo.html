@@ -1,0 +1,47 @@
+{# มีเฉลย: แสดงเฉพาะตอนรันด้วย --dev ห้ามย้ายสคริปต์นี้ไปไว้ใน static #}
+<aside id="demo" aria-label="โหมดเดโม">
+  <div id="demo-text" aria-live="polite"><strong id="demo-title">🎬 โหมดเดโม</strong><p id="demo-say">กด "เริ่ม" เพื่อเล่นตามเฉลยทีละขั้น พร้อมคำอธิบายสำหรับนำเสนอ</p></div>
+  <div class="demo-buttons">
+    <form method="post" action="{{ url_for('stage2.dev_reset') }}"><button>เริ่มใหม่</button></form>
+    <button type="button" class="primary" id="demo-next">เริ่ม</button>
+  </div>
+</aside>
+<script>
+(() => {
+  const { password, pin, otp, getStep } = window.stage2;
+  const el = (id) => document.getElementById(id);
+  const answers = {{ clue["items"] | map(attribute="answer") | list | tojson }};
+  const setPins = (values) => document.querySelectorAll(".pin").forEach((input, i) => { input.value = values[i]; });
+  const fillOtp = async () => {
+    const { code } = await fetch("{{ url_for('stage2.dev_otp') }}").then((r) => r.json());
+    el("code").value = code;
+    return code;
+  };
+  const steps = [
+    ["🔑 ล็อกที่ 1: รหัสผ่าน", "ใช้ username กับ password ที่ถอดรหัสได้จากด่าน 1 นี่คือ \"สิ่งที่รู้\"", () => {
+      el("username").value = {{ credentials.username | tojson }};
+      el("password").value = {{ credentials.password | tojson }};
+      return password();
+    }],
+    ["ลองเดา PIN", "ผิด และเดาได้แค่ 5 ครั้งก่อนประตูล็อก 1 นาที PIN มีล้านแบบ จึงต้องไปดูของจริง", () => { setPins(answers.map((a) => "0".repeat(a.length))); return pin(); }],
+    ["📍 ไปนับที่สถานที่จริง", "นับบันได นับเสา และอ่านป้าย วันจริงให้แสดงรูปที่ทีมถ่ายเองตรงนี้", () => { el("photo").open = true; el("photo").scrollIntoView(); }],
+    ["ล็อกที่ 2: ใส่ PIN", "PIN ถูกต้อง แต่ PIN ก็เป็น \"สิ่งที่รู้\" เหมือนรหัสผ่าน ตอนนี้จึงยังนับเป็นปัจจัยเดียว", () => { setPins(answers); return pin(); }],
+    ["📱 สร้างรหัส OTP", "", async () => `แอปในมือถือนำ OTP secret มาคำนวณกับเวลา ได้รหัส ${await fillOtp()} นี่คือ "สิ่งที่มี" เป็นปัจจัยที่สอง`],
+    ["🚪 ประตูเปิด", "ครบ 2 ปัจจัยก็ยังโดนหลอก เพราะ OTP secret หลุดมาพร้อมรหัสผ่านในข้อความเดียวกัน", async () => { await fillOtp(); return otp(); }],
+  ];
+  const next = el("demo-next");
+  let index = [0, 1, 4, 6][getStep()];
+  next.disabled = index === steps.length;
+  next.addEventListener("click", async () => {
+    const [title, text, act] = steps[index];
+    next.disabled = true;
+    el("demo-title").textContent = `ขั้นที่ ${index + 1}/${steps.length}: ${title}`;
+    el("demo-say").textContent = text;
+    const result = await act();
+    if (typeof result === "string") el("demo-say").textContent = result;
+    index += 1;
+    next.textContent = index < steps.length ? "ถัดไป →" : "จบเดโม";
+    next.disabled = index === steps.length;
+  });
+})();
+</script>

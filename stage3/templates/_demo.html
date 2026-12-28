@@ -1,0 +1,36 @@
+{# มีเฉลย: แสดงเฉพาะตอนรันด้วย --dev ห้ามย้ายสคริปต์นี้ไปไว้ใน static #}
+<aside id="demo" aria-label="โหมดเดโม">
+  <div id="demo-text" aria-live="polite"><strong id="demo-title">🎬 โหมดเดโม</strong><p id="demo-say">กด "เริ่ม" เพื่อเล่นตามเฉลยทีละขั้น พร้อมคำอธิบายสำหรับนำเสนอ</p></div>
+  <div class="demo-buttons">
+    <form method="post" action="{{ url_for('stage3.dev_login') }}"><input type="hidden" name="name" value="{{ g.player.investigator }}"><button>เริ่มใหม่</button></form>
+    <button class="primary" id="demo-next">เริ่ม</button>
+  </div>
+</aside>
+<script>
+(() => {
+  const { openFile, send, sendFlag } = window.game;
+  let copyId;
+  const steps = [
+    ["ลองเปิดพินัยกรรมตรง ๆ", "ระบบตอบ 403 เพราะแขกอยู่ชั้น 1 แต่พินัยกรรมอยู่หอคอย กฎ No Read Up ทำงานถูกต้อง", () => openFile(7)],
+    ["หาคำใบ้แรก", "ช่างบันทึกไว้ว่า ส่งข้อมูลช่องไหนมา ระบบก็บันทึกช่องนั้น แปลว่าอาจแก้ตำแหน่งตัวเองได้", () => openFile(2)],
+    ["⚠️ ช่องโหว่ที่ 1: เลื่อนตำแหน่งตัวเอง", "คำสั่งแก้ชื่อเล่น แต่เราส่ง role ไปแทน ระบบไม่ตรวจ เราจึงกลายเป็นพ่อบ้านและขึ้นชั้น 2 ได้ (Mass Assignment)", () => send("PATCH", "/api/me", '{"role": "butler"}')],
+    ["ลองเปิดพินัยกรรมอีกครั้ง", "ยังไม่ได้ เพราะพ่อบ้านขึ้นได้แค่ชั้น 2 ช่องโหว่เดียวจึงไม่พอ", () => openFile(7)],
+    ["หาคำใบ้ที่สอง", "ลิฟต์ส่งของใช้กุญแจของเจ้าของบ้าน และไม่เคยถามว่าต้นฉบับมาจากชั้นไหน", () => openFile(4)],
+    ["⚠️ ช่องโหว่ที่ 2: ให้ลิฟต์ขนลงมา", "ลิฟต์ขึ้นไปหยิบสำเนาจากหอคอยลงมาชั้น 2 โดยไม่ตรวจ ผิดกฎ No Write Down", async () => { copyId = (await send("POST", "/api/lift", '{"file_id": 7, "target_floor": 2}')).data.id; }],
+    ["🎉 อ่านพินัยกรรมได้แล้ว", "สำเนาอยู่ชั้น 2 เราจึงมีสิทธิ์อ่าน บทเรียนคือ ห้ามอ่านของลับอย่างเดียวไม่พอ ต้องห้ามขนของลับลงมาด้วย", () => openFile(copyId)],
+    ["🚩 ส่ง Flag จบเกม", "คัดลอก Flag จากพินัยกรรมมาส่ง เซิร์ฟเวอร์ตรวจว่าถูกต้อง ถือว่าผ่านด่าน 3", () => sendFlag(document.getElementById("viewer-content").textContent.trim().split("\n").pop())],
+  ];
+  const next = document.getElementById("demo-next");
+  let index = 0;
+  next.addEventListener("click", async () => {
+    const [title, say, act] = steps[index];
+    next.disabled = true;
+    document.getElementById("demo-title").textContent = `ขั้นที่ ${index + 1}/${steps.length}: ${title}`;
+    document.getElementById("demo-say").textContent = say;
+    await act();
+    index += 1;
+    next.textContent = index < steps.length ? "ถัดไป →" : "จบเดโม";
+    next.disabled = index === steps.length;
+  });
+})();
+</script>

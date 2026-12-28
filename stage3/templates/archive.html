@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}ห้องเอกสาร{% endblock %}
+{% block body %}
+<div class="brief">
+  <p class="intro" id="intro">🚪 ประตูเชื่อว่าคุณคือเจ้าของบ้าน แต่ระบบข้างในให้สิทธิ์คุณเป็นแค่ <strong>แขก</strong></p>
+  <p class="goal">🎯 เป้าหมาย: อ่าน <strong>พินัยกรรม</strong> บนหอคอยให้ได้</p>
+</div>
+<div class="game">
+  <section aria-label="คฤหาสน์">
+    <div class="roof" aria-hidden="true"></div>
+    <div class="mansion" id="mansion">
+      <div class="floor tower" data-floor="3"><h2>หอคอย <small>เจ้าของเท่านั้น</small></h2><div class="room"><div class="docs"></div></div></div>
+      <div class="floor second" data-floor="2"><h2>ชั้น 2 <small>พ่อบ้าน</small></h2><div class="room"><img class="npc" src="{{ url_for('static', filename='butler.svg') }}" alt="พ่อบ้าน"><div class="docs"></div></div></div>
+      <div class="floor first" data-floor="1"><h2>ชั้น 1 <small>แขก</small></h2><div class="room"><div class="docs"></div></div></div>
+      <div class="shaft" aria-hidden="true"><div id="car"><span id="cargo" hidden>📄</span></div></div>
+      <figure id="me"><img src="{{ url_for('static', filename='detective.svg') }}" alt=""><figcaption>คุณ</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="side">
+    <p class="status">คุณคือ <b id="role">-</b> · ขึ้นได้ถึง <b id="floor">-</b><br><small>ชื่อเล่น: <span id="nickname">-</span></small></p>
+    <article id="viewer" class="paper" aria-live="polite">
+      <h2 id="viewer-title">กดเอกสารเพื่ออ่าน</h2>
+      <div id="viewer-content">เอกสารที่มี 🔒 คุณยังไม่มีสิทธิ์อ่าน คำใบ้ซ่อนอยู่ในเอกสารที่เปิดได้</div>
+    </article>
+
+    <form id="flag-form" class="panel"{% if finished %} hidden{% endif %}>
+      <h2><label for="flag">🚩 ส่ง Flag</label></h2>
+      <p>เจอ Flag แล้วกรอกที่นี่เพื่อจบเกม</p>
+      <div class="row">
+        <input id="flag" placeholder="CTF{...}" required maxlength="200" spellcheck="false" autocomplete="off" autocapitalize="off">
+        <button class="primary">ส่ง</button>
+      </div>
+      <p id="flag-error" role="alert" hidden></p>
+    </form>
+    <div id="win" class="panel" role="status" tabindex="-1"{% if not finished %} hidden{% endif %}>
+      <h2>🎉 จบเกม! คุณผ่านด่าน 3 แล้ว</h2>
+      <p>ทายาทคนสุดท้าย: <strong>{{ investigator }}</strong></p>
+    </div>
+
+    <form id="console" class="panel">
+      <h2>ส่งคำสั่งถึงระบบ</h2>
+      <p>เลือกคำสั่ง แล้วแก้ข้อความก่อนส่งได้</p>
+      <div class="chips" id="templates">
+        <button type="button" data-method="GET" data-path="/api/me">ดูข้อมูลฉัน</button>
+        <button type="button" data-method="PATCH" data-path="/api/me" data-body='{"nickname": "ชื่อใหม่"}'>แก้ชื่อเล่น</button>
+        <button type="button" data-method="POST" data-path="/api/lift" data-body='{"file_id": 1, "target_floor": 1}'>สั่งลิฟต์</button>
+      </div>
+      <div class="row">
+        <select id="method" aria-label="Method"><option>GET</option><option>PATCH</option><option>POST</option></select>
+        <input id="path" aria-label="Path" value="/api/me" spellcheck="false" autocomplete="off">
+      </div>
+      <textarea id="payload" aria-label="JSON body" rows="2" spellcheck="false" disabled></textarea>
+      <button class="primary" id="send">ส่งคำสั่ง</button>
+      <div id="result" aria-live="polite" hidden><strong id="verdict"></strong><pre id="output"></pre></div>
+    </form>
+  </section>
+</div>
+<script src="{{ url_for('static', filename='archive.js') }}"></script>
+{% if dev %}{% include "_demo.html" %}{% endif %}
+{% endblock %}

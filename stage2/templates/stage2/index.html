@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}ด่าน 2{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('stage2.static', filename='stage2.css') }}">{% endblock %}
+{% block body %}
+<h1>ด่าน 2: ประตูที่จำได้แค่หน้ากาก</h1>
+<p class="goal">🎯 เป้าหมาย: ทำให้ประตูเชื่อว่าคุณคือ <strong>เจ้าของบ้าน</strong></p>
+
+<div class="gate">
+  <div id="door" data-step="{{ step }}" data-wait="{{ wait }}" data-now="{{ now }}"{% if step == 3 %} class="open"{% endif %}>
+    <div class="inside" aria-hidden="true"></div>
+    <div class="leaf left" aria-hidden="true"></div>
+    <div class="leaf right" aria-hidden="true"></div>
+    <ol class="padlocks">
+      {% for name in ("รหัสผ่าน", "PIN", "OTP") %}
+      <li><span class="icon" aria-hidden="true">🔒</span><b>{{ name }}</b> <span class="state"></span></li>
+      {% endfor %}
+    </ol>
+  </div>
+
+  <div class="keys">
+    <form class="panel step" data-step="0" id="form-password">
+      <h2>🔑 ล็อกที่ 1: รหัสผ่าน</h2>
+      <p>ใช้ข้อมูลจากข้อความลับในด่าน 1</p>
+      <label for="username">username</label>
+      <input id="username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required>
+      <label for="password">password</label>
+      <input id="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" required>
+      <button class="primary">ปลดล็อก</button>
+    </form>
+
+    <form class="panel step" data-step="1" id="form-pin" hidden>
+      <h2>📍 ล็อกที่ 2: PIN 6 หลัก</h2>
+      <blockquote>"{{ clue.riddle }}"</blockquote>
+      {% for item in clue["items"] %}
+      <div class="pin-row">
+        <label for="pin{{ loop.index }}">{{ loop.index }}. {{ item.question }}</label>
+        <input id="pin{{ loop.index }}" class="pin" inputmode="numeric" pattern="[0-9]{% raw %}{{% endraw %}{{ item.answer | length }}{% raw %}}{% endraw %}" maxlength="{{ item.answer | length }}" placeholder="{{ '0' * (item.answer | length) }}" autocomplete="off" required>
+      </div>
+      {% endfor %}
+      <button class="primary">ปลดล็อก</button>
+      {% if photo %}
+      <details id="photo"><summary>📷 {% if clue.mock %}ดูสถานที่จำลอง{% else %}โหมดทดสอบ: ดูรูปแทนการเดินไป{% endif %}</summary>
+        <a href="{{ url_for('stage2.field_photo') }}" target="_blank" rel="noopener"><img src="{{ url_for('stage2.field_photo') }}" alt="รูปจุดเบาะแส {{ clue.place }} กดเพื่อดูภาพใหญ่"></a>
+        <small>กดรูปเพื่อดูภาพใหญ่{% if clue.mock %} · รูปและสถานที่สมมติ{% endif %}</small>
+      </details>
+      {% endif %}
+    </form>
+
+    <form class="panel step" data-step="2" id="form-otp" hidden>
+      <h2>📱 ล็อกที่ 3: OTP</h2>
+      <p>รหัส 6 หลัก เปลี่ยนทุก 30 วินาที สร้างจาก <strong>OTP secret</strong> ในข้อความด่าน 1</p>
+      <label for="code">รหัส OTP</label>
+      <input id="code" inputmode="numeric" maxlength="7" autocomplete="one-time-code" placeholder="000000" required>
+      <div class="timer" aria-hidden="true"><i id="bar"></i></div>
+      <small>รหัสเปลี่ยนในอีก <b id="left">-</b> วินาที · เวลาของประตู <b id="clock">-</b></small>
+      <button class="primary">ปลดล็อก</button>
+      <details><summary>💡 วิธีสร้างรหัส</summary>
+        <ol>
+          <li>เปิด Google Authenticator (หรือแอปแบบเดียวกัน) ในมือถือ กด + แล้วเลือกป้อนคีย์เอง</li>
+          <li>ตั้งชื่ออะไรก็ได้ ใส่ OTP secret เป็นคีย์ เลือกแบบอิงตามเวลา</li>
+          <li>ถ้าไม่ผ่าน ให้เทียบเวลาในมือถือกับเวลาของประตู</li>
+        </ol>
+      </details>
+    </form>
+
+    <div class="panel step win" data-step="3" id="win" tabindex="-1" role="status" hidden>
+      <h2>🚪 ประตูเปิดแล้ว</h2>
+      <blockquote>"ยินดีต้อนรับกลับมา... อีกคนแล้วสินะ"</blockquote>
+      <p>Flag 2: <code id="flag">{{ flag }}</code></p>
+      <form method="post" action="{{ url_for('stage2.enter') }}"><button class="primary">เข้าคฤหาสน์ →</button></form>
+    </div>
+
+    <p id="message" role="alert" hidden></p>
+  </div>
+</div>
+<script src="{{ url_for('stage2.static', filename='stage2.js') }}"></script>
+{% if dev %}{% include "stage2/_demo.html" %}{% endif %}
+{% endblock %}

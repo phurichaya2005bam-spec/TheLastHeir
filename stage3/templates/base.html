@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ทายาทคนสุดท้าย{% endblock %} · คฤหาสน์</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <strong>ทายาทคนสุดท้าย</strong>
+    {% if g.player %}
+    <nav>
+      <a href="{{ url_for('stage3.archive') }}">ห้องเอกสาร</a>
+      <a href="{{ url_for('stage3.rules') }}">กฎของคฤหาสน์</a>
+      <form method="post" action="{{ url_for('stage3.logout') }}"><button class="link">ออกจากคฤหาสน์</button></form>
+    </nav>
+    {% endif %}
+  </header>
+  <main>{% block body %}{% endblock %}</main>
+</body>
+</html>
